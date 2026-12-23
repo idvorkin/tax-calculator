@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatUSD } from '../lib/formatters';
 
 const ScenarioTable = ({ scenarios }) => (
   <div className="bg-white rounded-lg shadow-md p-6">
@@ -19,15 +20,15 @@ const ScenarioTable = ({ scenarios }) => (
         <tbody>
           {scenarios.map((scenario, idx) => (
             <tr key={idx} className="border-b border-gray-100 hover:bg-gray-50">
-              <td className="py-2 px-3 font-medium">${scenario.gain.toLocaleString()}</td>
-              <td className="text-right py-2 px-3">${scenario.federalTax.toLocaleString()}</td>
-              <td className="text-right py-2 px-3">${scenario.niitTax.toLocaleString()}</td>
-              <td className="text-right py-2 px-3">${scenario.stateTax.toLocaleString()}</td>
+              <td className="py-2 px-3 font-medium">{formatUSD(scenario.gain)}</td>
+              <td className="text-right py-2 px-3">{formatUSD(scenario.federalTax)}</td>
+              <td className="text-right py-2 px-3">{formatUSD(scenario.niitTax)}</td>
+              <td className="text-right py-2 px-3">{formatUSD(scenario.stateTax)}</td>
               <td className="text-right py-2 px-3 font-medium text-red-600">
-                ${scenario.totalTax.toLocaleString()}
+                {formatUSD(scenario.totalTax)}
               </td>
               <td className="text-right py-2 px-3 font-medium text-green-600">
-                ${scenario.netProceeds.toLocaleString()}
+                {formatUSD(scenario.netProceeds)}
               </td>
               <td className="text-right py-2 px-3">{(scenario.effectiveRate * 100).toFixed(2)}%</td>
             </tr>
