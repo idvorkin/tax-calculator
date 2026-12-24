@@ -11,7 +11,7 @@ A React-based web application for calculating federal and state taxes on long-te
 
 - Calculate federal capital gains tax based on income and filing status
 - Calculate Net Investment Income Tax (NIIT) for high earners
-- State-specific tax calculations for all US states
+- State tax for Washington, California, New York, Texas, Florida, Nevada, Colorado and Massachusetts
 - Interactive sliders for adjusting parameters
 - Scenario comparison table
 - Real-time tax breakdown with effective and marginal rates
@@ -83,6 +83,7 @@ src/
 │   ├── Slider.jsx
 │   ├── TaxBreakdown.jsx
 │   ├── ScenarioTable.jsx
+│   ├── Modal.jsx
 │   └── Tooltip.jsx
 ├── constants/        # Tax rates and configurations
 │   └── taxRates.js
