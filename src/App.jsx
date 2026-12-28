@@ -4,7 +4,8 @@ import TaxBreakdown from './components/TaxBreakdown';
 import ScenarioTable from './components/ScenarioTable';
 import Modal from './components/Modal';
 import { calculateAllTaxes } from './lib/taxCalculations';
-import { FILING_STATUS_OPTIONS, STATE_OPTIONS, STATE_TAXES, TAX_BRACKETS } from './constants/taxRates';
+import { formatUSD } from './lib/formatters';
+import { FILING_STATUS_OPTIONS, STATE_OPTIONS, STATE_TAXES, TAX_BRACKETS, TAX_YEAR } from './constants/taxRates';
 import { Settings, Github, ExternalLink } from 'lucide-react';
 
 function App() {
@@ -97,6 +98,10 @@ function App() {
           </h1>
           <p className="text-gray-600">
             Calculate federal and state taxes on long-term capital gains from stock sales
+          </p>
+          <p className="text-sm text-gray-500 mt-1">
+            Federal, Washington, California and New York figures are for tax year {TAX_YEAR}.
+            Colorado and Massachusetts rates have not been checked for {TAX_YEAR}.
           </p>
         </header>
         
@@ -200,13 +205,13 @@ function App() {
                 <div className="flex justify-between">
                   <span>Total Tax:</span>
                   <span className="font-medium text-red-600">
-                    ${taxResults.totalTax.toLocaleString()}
+                    {formatUSD(taxResults.totalTax)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Net Proceeds:</span>
                   <span className="font-medium text-green-600">
-                    ${taxResults.netProceeds.toLocaleString()}
+                    {formatUSD(taxResults.netProceeds)}
                   </span>
                 </div>
                 <div className="flex justify-between">

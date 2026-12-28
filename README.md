@@ -101,7 +101,9 @@ The calculator handles:
 
 - **Federal Capital Gains Tax**: Based on income brackets and filing status (0%, 15%, 20%)
 - **Net Investment Income Tax (NIIT)**: 3.8% for high earners
-- **State Taxes**: Varies by state, including special rules for WA and MA
+- **State Taxes**: Varies by state. Washington has two rates above a threshold, California and New York tax gains as income, Massachusetts adds a surtax over $1M
+
+The tax year and the official source of each figure are in `src/constants/taxRates.js`. Update them together each year.
 
 ## Technologies
 

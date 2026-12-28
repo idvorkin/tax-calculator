@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Info } from 'lucide-react';
 import Tooltip from './Tooltip';
+import { formatUSD } from '../lib/formatters';
 
 const TaxBreakdown = ({ federalTax, niitTax, stateTax, totalTax, netProceeds, effectiveRate, marginalRates, gain }) => {
   const [showDetails, setShowDetails] = useState(false);
@@ -16,7 +17,7 @@ const TaxBreakdown = ({ federalTax, niitTax, stateTax, totalTax, netProceeds, ef
         )}
       </div>
       <div className="text-right">
-        <div className="font-medium">${amount.toLocaleString()}</div>
+        <div className="font-medium">{formatUSD(amount)}</div>
         <div className="text-xs text-gray-500">
           Effective: {(rate * 100).toFixed(2)}%
           {marginalRate !== undefined && ` | Marginal: ${(marginalRate * 100).toFixed(2)}%`}
@@ -78,7 +79,7 @@ const TaxBreakdown = ({ federalTax, niitTax, stateTax, totalTax, netProceeds, ef
             <span className="text-lg font-semibold text-gray-900">Total Tax</span>
             <div className="text-right">
               <div className="text-lg font-bold text-red-600">
-                ${totalTax.toLocaleString()}
+                {formatUSD(totalTax)}
               </div>
               <div className="text-sm text-gray-500">
                 Effective: {(effectiveRate * 100).toFixed(2)}% | Marginal: {(marginalRates.total * 100).toFixed(2)}%
@@ -90,7 +91,7 @@ const TaxBreakdown = ({ federalTax, niitTax, stateTax, totalTax, netProceeds, ef
         <div className="flex justify-between items-center pt-2">
           <span className="text-lg font-semibold text-gray-900">Net Proceeds</span>
           <div className="text-lg font-bold text-green-600">
-            ${netProceeds.toLocaleString()}
+            {formatUSD(netProceeds)}
           </div>
         </div>
       </div>
